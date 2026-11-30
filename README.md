@@ -3,6 +3,12 @@ This integration and all the work related to it was all done using AI.
 
 # Fluora / PixelAir local integration
 
+> **Fork note (davr):** tested against a **Monos** on firmware 3.7.3 (PA-CoAP-1.0).
+> Changes from upstream: PA3 socket exchanges are serialized (polling and writes no
+> longer steal each other's replies), writes reuse the polled snapshot's parameter IDs
+> instead of refetching the full snapshot first (refetching only if the device rejects
+> them), and `libpixelair` is optional, needed only for legacy-firmware devices.
+
 This repository contains a standalone protocol client, evidence, tests, and a
 Home Assistant custom integration for legacy and PA3 firmware.
 
